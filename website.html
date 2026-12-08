@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kate Adams | Data Scientist</title>
+<meta name="description" content="Portfolio of Kate Adams, a data scientist who builds forecasting, experimentation and analytics work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1a1c23;
+  --surface:#232631;
+  --line:#343846;
+  --text:#e8e3d8;
+  --muted:#a09d96;
+  --accent:#8fb4f0;
+  --display:"Special Elite","Courier New",Courier,monospace;
+  --body:"IBM Plex Mono","Courier New",Courier,monospace;
+  --warm:#f4b6c9;
+  --nav-h:64px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:1rem;line-height:1.75}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:50;background:rgba(26,28,35,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+.brand{font-family:var(--display);font-size:1.15rem;color:var(--warm);text-decoration:none;letter-spacing:.02em}
+.menu{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}
+.menu a,.menu button.tab{font:inherit;font-family:var(--display);color:var(--text);background:none;border:0;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:4px}
+.menu a:hover,.menu button.tab:hover,.menu .open>button.tab{background:var(--surface);color:var(--accent)}
+.caret{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.open>.tab .caret{transform:translateY(1px) rotate(225deg)}
+.dropdown{list-style:none;margin:0;padding:6px;position:absolute;top:100%;right:0;min-width:270px;background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.45);display:none}
+.open>.dropdown{display:block}
+.dropdown a{display:block;padding:10px 12px}
+.dropdown small{display:block;color:var(--muted);font-size:.82rem;line-height:1.4}
+.dropdown a:hover small{color:var(--text)}
+@media (hover:hover) and (min-width:761px){
+  .has-drop:hover>.dropdown{display:block}
+  .has-drop:hover>.tab{background:var(--surface);color:var(--accent)}
+}
+.burger{display:none;font:inherit;color:var(--text);background:none;border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer}
+
+@media (max-width:760px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 12px 16px}
+  .menu.show{display:flex}
+  .menu a,.menu button.tab{width:100%;justify-content:space-between;padding:14px 12px}
+  .dropdown{position:static;box-shadow:none;border:0;border-left:2px solid var(--line);border-radius:0;margin:0 0 6px 14px;background:none;min-width:0}
+}
+
+/* Hero */
+.hero{padding:clamp(72px,14vh,140px) 0 clamp(64px,10vh,110px)}
+.hero h1{font-family:var(--display);font-size:clamp(2rem,6.2vw,3.6rem);line-height:1.15;margin:0 0 28px;max-width:16em;font-weight:400}
+.hero h1 .w{display:inline-block;white-space:nowrap}
+.hero h1 .c{opacity:1}
+.hero h1.typing .c{opacity:0}
+.hero h1.typing .c.on{opacity:1}
+.cursor{display:inline-block;width:.55em;height:1em;background:var(--warm);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{max-width:34em;color:var(--muted);margin:0 0 36px}
+.hero p strong{color:var(--warm);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{font-family:var(--display);display:inline-block;padding:12px 22px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;color:var(--accent);transition:background .2s,color .2s}
+.btn:hover{background:var(--accent);color:var(--bg)}
+.btn.solid{background:var(--accent);color:var(--bg)}
+.btn.solid:hover{background:transparent;color:var(--accent)}
+
+/* About */
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:400;font-size:1.7rem;margin:0 0 24px;display:inline-block;padding-bottom:6px;border-bottom:2px solid var(--warm)}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+.about p{margin:0 0 18px;color:var(--muted)}
+.about p:last-child{margin:0}
+.tools h3{font-family:var(--display);font-weight:400;font-size:1.1rem;color:var(--warm);margin:0 0 10px}
+.tools ul{list-style:none;margin:0 0 26px;padding:0;color:var(--muted)}
+.tools li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.tools li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:middle}
+@media (max-width:760px){.about{grid-template-columns:1fr;gap:20px}}
+
+/* Footer */
+footer{border-top:1px solid var(--line);background:var(--surface);padding:56px 0 40px}
+footer h2{font-size:1.4rem;margin-bottom:18px}
+footer p{margin:0 0 26px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:36px}
+.fine{font-size:.85rem;color:var(--muted);margin:0}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home">kate_adams</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="#home">Home</a></li>
+      <li class="has-drop" id="projects">
+        <button class="tab" aria-expanded="false" aria-haspopup="true" aria-controls="drop">Projects <span class="caret" aria-hidden="true"></span></button>
+        <ul class="dropdown" id="drop">
+          <li><a href="projects/churn-forecasting.html">Churn forecasting<small>Survival model for a subscription product</small></a></li>
+          <li><a href="projects/ab-testing-engine.html">A/B testing engine<small>Sequential tests with early stopping</small></a></li>
+          <li><a href="projects/demand-planning.html">Demand planning<small>Hierarchical forecasts for 4,000 SKUs</small></a></li>
+          <li><a href="projects/index.html">All projects<small>Full archive and write-ups</small></a></li>
+        </ul>
+      </li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="home">
+  <div class="wrap hero">
+    <h1 id="headline">I turn messy data into decisions people trust.</h1>
+    <p>I'm Kate, a data scientist with six years of experience in forecasting, experimentation and analytics. <strong>I build models that ship, and I explain them in plain language</strong> so the people who use them know when to rely on them and when to push back.</p>
+    <div class="btns">
+      <a class="btn solid" href="projects/index.html">View projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</main>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About</h2>
+      <p>I started in applied statistics and moved into product analytics, where I learned that a model nobody understands is a model nobody uses. Since then I've led work on churn prediction, pricing experiments and supply forecasting.</p>
+      <p>I care about clean data pipelines, honest uncertainty and documentation that a new teammate can follow on day one. Away from the keyboard I run trails and repair old bicycles.</p>
+    </div>
+    <div class="tools">
+      <h3>Daily tools</h3>
+      <ul><li>Python, R, SQL</li><li>scikit-learn, PyTorch, Stan</li><li>dbt, Airflow, Spark</li></ul>
+      <h3>Strong areas</h3>
+      <ul><li>Causal inference</li><li>Time series forecasting</li><li>Experiment design</li></ul>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Open to data science roles and consulting projects. The quickest way to reach me is through either link below.</p>
+    <div class="links">
+      <a class="btn" href="https://www.linkedin.com/in/kate-adams-4081743a8/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/your-handle" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="fine">&copy; 2026 Kate Adams</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Menu and dropdown */
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  var proj=document.getElementById('projects'),tab=proj.querySelector('.tab');
+  function setDrop(open){proj.classList.toggle('open',open);tab.setAttribute('aria-expanded',open)}
+  burger.addEventListener('click',function(){
+    var show=menu.classList.toggle('show');
+    burger.setAttribute('aria-expanded',show);
+    if(!show)setDrop(false);
+  });
+  tab.addEventListener('click',function(e){e.stopPropagation();setDrop(!proj.classList.contains('open'))});
+  document.addEventListener('click',function(e){if(!proj.contains(e.target))setDrop(false)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){setDrop(false);menu.classList.remove('show');burger.setAttribute('aria-expanded','false')}
+  });
+  menu.addEventListener('click',function(e){
+    if(e.target.closest('a')){setDrop(false);menu.classList.remove('show');burger.setAttribute('aria-expanded','false')}
+  });
+
+  /* Typewriter headline, played once on load */
+  var h=document.getElementById('headline');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var text=h.textContent;
+  h.setAttribute('aria-label',text);
+  h.textContent='';
+  var chars=[];
+  text.split(' ').forEach(function(word,i,arr){
+    var w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');
+    word.split('').forEach(function(ch){
+      var c=document.createElement('span');c.className='c';c.textContent=ch;w.appendChild(c);chars.push(c);
+    });
+    h.appendChild(w);
+    if(i<arr.length-1)h.appendChild(document.createTextNode(' '));
+  });
+  var cursor=document.createElement('span');cursor.className='cursor';cursor.setAttribute('aria-hidden','true');
+  h.classList.add('typing');
+  h.insertBefore(cursor,h.firstChild);
+  var n=0;
+  (function tick(){
+    if(n<chars.length){
+      var c=chars[n++];c.classList.add('on');
+      c.parentNode.insertBefore(cursor,c.nextSibling);
+      setTimeout(tick,45);
+    }
+  })();
+})();
+</script>
+</body>
+</html>
